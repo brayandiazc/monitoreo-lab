@@ -1,0 +1,48 @@
+# ==============================================================================
+# Configuración de Dependabot
+# ==============================================================================
+# Dependabot revisa tus dependencias y abre PRs para actualizarlas.
+# Documentación: https://docs.github.com/code-security/dependabot/dependabot-version-updates
+# ==============================================================================
+
+version: 2
+
+updates:
+  # GitHub Actions usadas en los workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "ci-cd"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+  # Dependencias de Python de la app demo
+  - package-ecosystem: "pip"
+    directory: "/app-demo"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+  # Imágenes base de Docker (Dockerfile de la app demo)
+  - package-ecosystem: "docker"
+    directory: "/app-demo"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencies"
+      - "ci-cd"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
