@@ -11,6 +11,9 @@ y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ### Changed
 
+- Actualiza la imagen base de la app demo de `python:3.11-slim` a `python:3.14-slim` (#2).
+- Actualiza `actions/checkout` de v4 a v7 en el workflow de CI (#1).
+
 ### Deprecated
 
 ### Removed
